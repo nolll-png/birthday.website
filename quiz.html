@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Challenge 💙</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FLOATING DECORATIONS -->
+
+    <div class="decorations">
+        <span>💙</span>
+        <span>✨</span>
+        <span>💫</span>
+        <span>💙</span>
+        <span>⭐</span>
+        <span>✨</span>
+    </div>
+
+
+    <!-- MAIN -->
+
+    <main class="quiz-container">
+
+        <p class="small-title">
+            🔐 theres some questions for youuu
+        </p>
+
+        <h1>
+            Before You Enter...
+            <br>
+            <span> jawab soalan duluu </span>
+        </h1>
+
+        <p class="quiz-intro">
+            Answer everything correctly to unlock your surprise.
+            <br>
+            hihi 👀
+        </p>
+
+
+        <!-- PASSWORD -->
+
+        <div id="password-section" class="password-section">
+
+            <label>
+                🔑 Secret Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter the password..."
+            >
+
+            <p class="hint">
+                💡 Hint: Date paling penting !!
+            </p>
+
+            <button
+                type="button"
+                onclick="startQuiz()">
+
+                Start The Challenge 💙
+
+            </button>
+
+            <p id="password-error"></p>
+
+        </div>
+
+
+        <!-- QUIZ -->
+
+        <div
+            id="quiz-section"
+            style="display: none;">
+
+            <p id="question-number">
+                Question 1 of 5
+            </p>
+
+            <h2 id="question">
+                Question
+            </h2>
+
+            <div id="answers"></div>
+
+            <p id="feedback"></p>
+
+        </div>
+
+
+        <!-- SUCCESS -->
+
+        <div
+            id="success-section"
+            style="display: none;">
+
+            <div style="font-size: 65px;">
+                🎉
+            </div>
+
+            <h2>
+                ACCESS GRANTED 🔓
+            </h2>
+
+            <p>
+                You got everything right! 🥹💙
+                <br>
+                yeayyy i love youu bebee!!
+            </p>
+
+            <button
+                type="button"
+                onclick="goToPage2()">
+
+                Open Your Surprise 💌
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- QUIZ JAVASCRIPT -->
+
+    <script>
+
+        /* =========================
+           PASSWORD
+        ========================= */
+
+        const correctPassword = "10112025";
+
+
+        /* =========================
+           QUESTIONS
+        ========================= */
+
+        const questions = [
+
+    {
+        question: "first date kita dekat mana!!!!",
+
+        answers: [
+            "A. pantai mangkuk",
+            "B. warung cikna",
+            "C. flat",
+            "D. pantai jambu bongkok"
+        ],
+
+        correct: 3
+    },
+
+
+    {
+        question: "ayat yang you cakap dekat i masa dalam dewan lestari tuu and until now i ingat",
+
+        answers: [
+            "A. padan muka",
+            "B. nak tengok",
+            "C. iniii taaaaakbolleehhh",
+            "D. werkkk"
+        ],
+
+        correct: 2
+    },
+
+
+    {
+        question: "i cantik tak",
+
+        answers: [
+            "A. CANTIKKKKK SANGAAAATTTT DAHLA COMELLL IMUTT LAWOOO DOOH DOOH LAH !!!",
+            "B. biasa je",
+            "C. tak langsung dahla suka merajuk",
+            "D. tak"
+        ],
+
+        correct: 0
+    },
+
+
+    {
+        question: "i suka apa?",
+
+        answers: [
+            "A. you",
+            "B. azhan",
+            "C. muhammad azhan",
+            "D. muhammad azhan bin amran"
+        ],
+
+        correct: 3
+    },
+
+
+    {
+        question: "Who loves you more? 🫶🏻",
+
+        answers: [
+            "A. i",
+            "B. ainul cantek",
+            "C. acap",
+            "D. jepa"
+        ],
+
+        correct: 1
+    }
+
+];
+
+
+        let currentQuestion = 0;
+
+
+        /* =========================
+           START QUIZ
+        ========================= */
+
+        function startQuiz() {
+
+            const password =
+                document
+                .getElementById("password")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            if (password === correctPassword) {
+
+                document
+                .getElementById("password-section")
+                .style.display = "none";
+
+
+                document
+                .getElementById("quiz-section")
+                .style.display = "block";
+
+
+                showQuestion();
+
+            }
+
+            else {
+
+                document
+                .getElementById("password-error")
+                .innerText =
+                "Wrong password 👀 Try again, sayang! 💙";
+
+            }
+
+        }
+
+
+        /* =========================
+           SHOW QUESTION
+        ========================= */
+
+        function showQuestion() {
+
+            const question =
+                questions[currentQuestion];
+
+
+            document
+            .getElementById("question-number")
+            .innerText =
+            "Question " +
+            (currentQuestion + 1) +
+            " of " +
+            questions.length;
+
+
+            document
+            .getElementById("question")
+            .innerText =
+            question.question;
+
+
+            const answers =
+                document.getElementById("answers");
+
+
+            answers.innerHTML = "";
+
+
+            document
+            .getElementById("feedback")
+            .innerText = "";
+
+
+            question.answers.forEach(
+                function(answer, index) {
+
+
+                    const button =
+                        document.createElement("button");
+
+
+                    button.type = "button";
+
+                    button.className =
+                        "answer-btn";
+
+
+                    button.innerText =
+                        answer;
+
+
+                    button.onclick =
+                        function() {
+
+                            checkAnswer(
+                                index,
+                                button
+                            );
+
+                        };
+
+
+                    answers.appendChild(button);
+
+                }
+            );
+
+        }
+
+
+        /* =========================
+           CHECK ANSWER
+        ========================= */
+
+        function checkAnswer(
+            selectedAnswer,
+            clickedButton
+        ) {
+
+            const correctAnswer =
+                questions[currentQuestion].correct;
+
+
+            if (
+                selectedAnswer === correctAnswer
+            ) {
+
+                clickedButton.classList.add(
+                    "correct"
+                );
+
+
+                document
+                .getElementById("feedback")
+                .innerText =
+                "yeayy betul bebee!! 🥹";
+
+
+                const buttons =
+                    document.querySelectorAll(
+                        ".answer-btn"
+                    );
+
+
+                buttons.forEach(
+                    function(button) {
+
+                        button.disabled = true;
+
+                    }
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        currentQuestion++;
+
+
+                        if (
+                            currentQuestion >=
+                            questions.length
+                        ) {
+
+                            finishQuiz();
+
+                        }
+
+                        else {
+
+                            showQuestion();
+
+                        }
+
+                    },
+                    1000
+                );
+
+            }
+
+            else {
+
+            
+
+                clickedButton.classList.add("wrong");
+
+
+                const sweetMessages = [
+
+        "Eiii salahhh bebe 🥺 cuba lagikkk 💗",
+
+        "Hehe bukan yang tuu 😭 try lagi bebeee 🫶🏻",
+
+        "ihh bebe 🥺",
+
+        "teeeettttttttt salaaahhh 😚",
+
+        "you salah lagi i merajukkk",
+
+        "Cuba fikir lagi bebeee",
+
+        "Aduiiiii bukeyyyyy",
+
+        "aaaa lagi lagikkk"
+
+    ];
+
+
+    const randomMessage =
+        sweetMessages[
+            Math.floor(
+                Math.random() *
+                sweetMessages.length
+            )
+        ];
+
+
+    document
+    .getElementById("feedback")
+    .innerText =
+    randomMessage;
+
+
+    setTimeout(
+        function() {
+
+            clickedButton.classList.remove(
+                "wrong"
+            );
+
+        },
+        700
+    );
+
+}   
+        }
+
+
+        /* =========================
+           FINISH QUIZ
+        ========================= */
+
+        function finishQuiz() {
+
+            document
+            .getElementById("quiz-section")
+            .style.display = "none";
+
+
+            document
+            .getElementById("success-section")
+            .style.display = "block";
+
+        }
+
+
+        /* =========================
+           GO TO PAGE 2
+        ========================= */
+
+        function goToPage2() {
+
+            window.location.href =
+                "page2.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

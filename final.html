@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Question 🤍</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         FLOATING DECORATIONS
+    ========================================== -->
+
+    <div class="final-decorations">
+
+        <span>🤍</span>
+        <span>✨</span>
+        <span>💗</span>
+        <span>🌟</span>
+        <span>🤍</span>
+        <span>💕</span>
+        <span>✨</span>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="final-page">
+
+
+        <!-- =====================================
+             INTRO
+        ====================================== -->
+
+        <section
+            id="final-intro"
+            class="final-intro">
+
+
+            <div class="gift-icon">
+
+                🎁
+
+            </div>
+
+
+            <p class="final-small-title">
+
+                ONE LAST SURPRISE...
+
+            </p>
+
+
+            <h1>
+
+                Before You Go... 🤍
+
+            </h1>
+
+
+            <p class="intro-text">
+
+                I have one last question
+                for you, bebe.
+
+            </p>
+
+
+            <button
+                class="start-question-button"
+                onclick="showQuestion()">
+
+                One Last Question 💌
+
+            </button>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             QUESTION
+        ====================================== -->
+
+        <section
+            id="question-section"
+            class="question-section hidden">
+
+
+            <div class="question-heart">
+
+                💗
+
+            </div>
+
+
+            <p class="question-label">
+
+                ONE LAST QUESTION...
+
+            </p>
+
+
+            <h1>
+
+                Will you stay with me<br>
+                and make many more<br>
+                memories together?
+
+            </h1>
+
+
+            <p class="question-subtitle">
+
+                Choose wisely, bebe 👀
+
+            </p>
+
+
+            <div class="answer-buttons">
+
+
+                <button
+                    class="answer-button yes-button"
+                    onclick="answerYes()">
+
+                    YES ❤️
+
+                </button>
+
+
+                <button
+                    class="answer-button"
+                    onclick="answerYes()">
+
+                    OF COURSE 😭
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             FINAL REVEAL
+        ====================================== -->
+
+        <section
+            id="final-reveal"
+            class="final-reveal hidden">
+
+
+            <div class="celebration">
+
+                🎉 ✨ 🎊 🤍 🎉
+
+            </div>
+
+
+            <div class="big-heart">
+
+                ❤️
+
+            </div>
+
+
+            <h1 class="good-text">
+
+                GOOD.
+
+            </h1>
+
+
+            <p class="stuck-text">
+
+                Because you're stuck with me foreverrrrrrrr. 😌❤️
+
+            </p>
+
+
+            <div class="divider">
+
+                ♡ ♡ ♡
+
+            </div>
+
+
+
+            <!-- FINAL BIRTHDAY MESSAGE -->
+
+            <div class="final-message-card">
+
+
+                <div class="cake">
+
+                    🎂
+
+                </div>
+
+
+                <p class="birthday-title">
+
+                    WELCOME TO 23 🤍
+
+                </p>
+
+
+                <p>
+
+                    I LOVE YOUUUUUUUU SHOOOOOOO MUCHHHHHH MORRREEEEEEEEEEE BEBEEEEEEEEEEEEEEEEEEEE ❤️❤️❤️
+
+                </p>
+
+
+                <p>
+
+                    IMY BTW HM :(
+
+                </p>
+
+
+                <div class="little-hearts">
+
+                    ♡ ♡ ♡
+
+                </div>
+
+
+                <p class="birthday-wish">
+
+                    Happy Birthday Again Bebe 🤍
+
+                </p>
+
+
+            </div>
+
+
+            <p class="ending-text">
+
+                Here's to many more memories
+                with you. ✨
+
+            </p>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         CONFETTI
+    ========================================== -->
+
+    <div
+        id="confetti-container"
+        class="confetti-container">
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =====================================
+           SHOW QUESTION
+        ====================================== */
+
+        function showQuestion() {
+
+
+            const intro =
+                document.getElementById(
+                    "final-intro"
+                );
+
+
+            const question =
+                document.getElementById(
+                    "question-section"
+                );
+
+
+            intro.classList.add(
+                "fade-out"
+            );
+
+
+            setTimeout(function () {
+
+
+                intro.style.display =
+                    "none";
+
+
+                question.classList.remove(
+                    "hidden"
+                );
+
+
+                question.classList.add(
+                    "question-show"
+                );
+
+
+                question.scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "center"
+
+                });
+
+
+            }, 500);
+
+        }
+
+
+
+        /* =====================================
+           ANSWER
+        ====================================== */
+
+        function answerYes() {
+
+
+            const question =
+                document.getElementById(
+                    "question-section"
+                );
+
+
+            const reveal =
+                document.getElementById(
+                    "final-reveal"
+                );
+
+
+            /*
+             * Hide question
+             */
+
+            question.classList.add(
+                "fade-out"
+            );
+
+
+            setTimeout(function () {
+
+
+                question.style.display =
+                    "none";
+
+
+                /*
+                 * Show final message
+                 */
+
+                reveal.classList.remove(
+                    "hidden"
+                );
+
+
+                reveal.classList.add(
+                    "reveal-show"
+                );
+
+
+                /*
+                 * Start confetti
+
+                 */
+
+                createConfetti();
+
+
+                /*
+                 * Scroll down
+
+                 */
+
+                reveal.scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "start"
+
+                });
+
+
+            }, 500);
+
+        }
+
+
+
+        /* =====================================
+           CONFETTI
+        ====================================== */
+
+        function createConfetti() {
+
+
+            const container =
+                document.getElementById(
+                    "confetti-container"
+                );
+
+
+            const pieces = [
+
+                "❤️",
+                "🤍",
+                "💗",
+                "💕",
+                "✨",
+                "🎉",
+                "🎊",
+                "🌟",
+                "💙"
+
+            ];
+
+
+            for (
+                let i = 0;
+                i < 60;
+                i++
+            ) {
+
+
+                const piece =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                piece.classList.add(
+                    "confetti-piece"
+                );
+
+
+                /*
+                 * Random emoji
+                 */
+
+                piece.innerText =
+                    pieces[
+                        Math.floor(
+                            Math.random()
+                            * pieces.length
+                        )
+                    ];
+
+
+                /*
+                 * Random position
+                 */
+
+                piece.style.left =
+                    Math.random() * 100
+                    + "vw";
+
+
+                /*
+                 * Random delay
+                 */
+
+                piece.style.animationDelay =
+                    Math.random() * 2
+                    + "s";
+
+
+                /*
+                 * Random size
+                 */
+
+                piece.style.fontSize =
+                    (
+                        12 +
+                        Math.random() * 16
+                    )
+                    + "px";
+
+
+                /*
+                 * Add confetti
+                 */
+
+                container.appendChild(
+                    piece
+                );
+
+
+                /*
+                 * Remove after animation
+                 */
+
+                setTimeout(function () {
+
+                    piece.remove();
+
+                }, 5000);
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

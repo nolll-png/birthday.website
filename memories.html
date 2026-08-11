@@ -1,0 +1,1652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Our Memories 💙</title>
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <style>
+
+        /* =====================================================
+           MEMORIES PAGE
+        ===================================================== */
+
+        .memories-page {
+
+            min-height: 100vh;
+
+            padding: 55px 20px 80px;
+
+            text-align: center;
+
+        }
+
+
+        /* =====================================================
+           TITLE
+        ===================================================== */
+
+        .memories-title {
+
+            font-size: 42px;
+
+            margin-bottom: 8px;
+
+            animation:
+                titleAppear 1s ease;
+
+        }
+
+
+        .memories-subtitle {
+
+            font-size: 17px;
+
+            opacity: 0.75;
+
+            margin-bottom: 35px;
+
+            animation:
+                titleAppear 1.3s ease;
+
+        }
+
+
+        @keyframes titleAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MUSIC PLAYER
+        ===================================================== */
+
+        .music-player {
+
+            max-width: 500px;
+
+            margin: 0 auto 55px;
+
+            padding: 18px 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.78);
+
+            backdrop-filter:
+                blur(10px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.10);
+
+        }
+
+
+        .music-icon {
+
+            font-size: 30px;
+
+        }
+
+
+        .music-info {
+
+            flex: 1;
+
+            text-align: left;
+
+        }
+
+
+        .music-info span {
+
+            display: block;
+
+            font-weight: bold;
+
+        }
+
+
+        .music-info small {
+
+            display: block;
+
+            margin-top: 4px;
+
+            opacity: 0.65;
+
+        }
+
+
+        .music-controls {
+
+            display: flex;
+
+            gap: 3px;
+
+        }
+
+
+        .music-controls button {
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 21px;
+
+            cursor: pointer;
+
+            padding: 6px;
+
+            transition:
+                transform 0.2s ease;
+
+        }
+
+
+        .music-controls button:hover {
+
+            transform:
+                scale(1.2);
+
+        }
+
+
+        /* =====================================================
+           SCRAPBOOK GALLERY
+        ===================================================== */
+
+        .memory-gallery {
+
+            max-width: 1000px;
+
+            margin: 50px auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 50px 30px;
+
+            padding: 20px;
+
+        }
+
+
+        /* =====================================================
+           POLAROID CARD
+        ===================================================== */
+
+        .memory-card {
+
+            position: relative;
+
+            background: #ffffff;
+
+            padding:
+                12px
+                12px
+                48px;
+
+            border-radius: 4px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0, 0, 0, 0.15);
+
+            cursor: pointer;
+
+            opacity: 0;
+
+            animation:
+                memoryAppear 0.8s ease forwards;
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+
+        }
+
+
+        /* =====================================================
+           POLAROID ROTATION
+        ===================================================== */
+
+        .memory-card:nth-child(1) {
+
+            transform:
+                rotate(-4deg);
+
+            animation-delay:
+                0.1s;
+
+        }
+
+
+        .memory-card:nth-child(2) {
+
+            transform:
+                rotate(3deg);
+
+            animation-delay:
+                0.25s;
+
+        }
+
+
+        .memory-card:nth-child(3) {
+
+            transform:
+                rotate(-2deg);
+
+            animation-delay:
+                0.4s;
+
+        }
+
+
+        .memory-card:nth-child(4) {
+
+            transform:
+                rotate(4deg);
+
+            animation-delay:
+                0.55s;
+
+        }
+
+
+        .memory-card:nth-child(5) {
+
+            transform:
+                rotate(-3deg);
+
+            animation-delay:
+                0.7s;
+
+        }
+
+
+        .memory-card:nth-child(6) {
+
+            transform:
+                rotate(2deg);
+
+            animation-delay:
+                0.85s;
+
+        }
+
+
+        /* =====================================================
+           PHOTO
+        ===================================================== */
+
+        .memory-card img {
+
+            width: 100%;
+
+            height: 270px;
+
+            object-fit: cover;
+
+            display: block;
+
+            border-radius: 2px;
+
+            transition:
+                transform 0.35s ease;
+
+        }
+
+
+        /* =====================================================
+           CAPTION
+        ===================================================== */
+
+        .memory-caption {
+
+            position: absolute;
+
+            left: 10px;
+
+            right: 10px;
+
+            bottom: 9px;
+
+            margin: 0;
+
+            text-align: center;
+
+            font-family: cursive;
+
+            font-size: 15px;
+
+            color: #555;
+
+        }
+
+
+        /* =====================================================
+           HOVER
+        ===================================================== */
+
+        .memory-card:hover {
+
+            transform:
+                rotate(0deg)
+                translateY(-15px)
+                scale(1.04);
+
+            box-shadow:
+                0 18px 35px
+                rgba(0, 0, 0, 0.22);
+
+            z-index: 5;
+
+        }
+
+
+        .memory-card:hover img {
+
+            transform:
+                scale(1.02);
+
+        }
+
+
+        /* =====================================================
+           TAPE
+        ===================================================== */
+
+        .memory-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 70px;
+
+            height: 22px;
+
+            top: -12px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%)
+                rotate(-3deg);
+
+            background:
+                rgba(180, 220, 255, 0.68);
+
+            z-index: 2;
+
+        }
+
+
+        .memory-card:nth-child(even)::before {
+
+            transform:
+                translateX(-50%)
+                rotate(4deg);
+
+        }
+
+
+        /* =====================================================
+           HEART
+        ===================================================== */
+
+        .memory-card::after {
+
+            content: "♡";
+
+            position: absolute;
+
+            right: -12px;
+
+            top: -15px;
+
+            font-size: 25px;
+
+            transform:
+                rotate(10deg);
+
+        }
+
+
+        /* =====================================================
+           APPEAR ANIMATION
+        ===================================================== */
+
+        @keyframes memoryAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(45px)
+                    rotate(0deg);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           ENDING MESSAGE
+        ===================================================== */
+
+        .memory-ending {
+
+            max-width: 700px;
+
+            margin:
+                65px auto 25px;
+
+            font-size: 20px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .memory-ending p {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        /* =====================================================
+           BACK BUTTON
+        ===================================================== */
+
+        .back-button {
+
+            margin-top: 20px;
+
+            padding:
+                13px 25px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            transition:
+                transform 0.2s ease;
+
+        }
+
+
+        .back-button:hover {
+
+            transform:
+                scale(1.05);
+
+        }
+
+
+        /* =====================================================
+           IMAGE POPUP
+        ===================================================== */
+
+        .image-modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            background:
+                rgba(0, 0, 0, 0.82);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+        }
+
+
+        .image-modal.show {
+
+            display: flex;
+
+            animation:
+                modalFade 0.3s ease;
+
+        }
+
+
+        @keyframes modalFade {
+
+            from {
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        .modal-content {
+
+            max-width: 850px;
+
+            width: 100%;
+
+            text-align: center;
+
+            animation:
+                modalZoom 0.3s ease;
+
+        }
+
+
+        @keyframes modalZoom {
+
+            from {
+
+                transform:
+                    scale(0.85);
+
+            }
+
+            to {
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+
+        .modal-content img {
+
+            max-width: 100%;
+
+            max-height: 75vh;
+
+            object-fit: contain;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.4);
+
+        }
+
+
+        .modal-caption {
+
+            color: white;
+
+            margin-top: 15px;
+
+            font-size: 18px;
+
+        }
+
+
+        .close-modal {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            color: white;
+
+            font-size: 35px;
+
+            cursor: pointer;
+
+            border: none;
+
+            background: transparent;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 750px) {
+
+            .memories-title {
+
+                font-size: 32px;
+
+            }
+
+
+            .memory-gallery {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap:
+                    40px 20px;
+
+            }
+
+
+            .memory-card img {
+
+                height: 220px;
+
+            }
+
+
+            .music-player {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+
+            .music-info {
+
+                text-align: center;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .memory-gallery {
+
+                grid-template-columns: 1fr;
+
+                max-width: 350px;
+
+            }
+
+
+            .memory-card img {
+
+                height: 300px;
+
+            }
+
+
+            .memories-page {
+
+                padding:
+                    40px 15px 60px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FLOATING DECORATIONS
+    ====================================================== -->
+
+    <div class="decorations">
+
+        <span>💙</span>
+
+        <span>✨</span>
+
+        <span>💗</span>
+
+        <span>🌟</span>
+
+        <span>💕</span>
+
+        <span>✨</span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN PAGE
+    ====================================================== -->
+
+    <main class="memories-page">
+
+
+        <h1 class="memories-title">
+
+            Our Little Memories 📸💙
+
+        </h1>
+
+
+        <p class="memories-subtitle">
+
+            semuaaa niii paling favourite i tauuuuu  🥹❤️
+
+        </p>
+
+
+
+        <!-- =================================================
+             MUSIC PLAYER
+        ================================================== -->
+
+        <div class="music-player">
+
+
+            <div class="music-icon">
+
+                🎵
+
+            </div>
+
+
+            <div class="music-info">
+
+                <span id="song-title">
+
+                    Our Little Playlist ❤️
+
+                </span>
+
+
+                <small id="song-number">
+
+                    Song 1 of 3
+
+                </small>
+
+            </div>
+
+
+            <div class="music-controls">
+
+
+                <button
+                    type="button"
+                    onclick="previousSong()">
+
+                    ⏮️
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="music-button"
+                    onclick="toggleMusic()">
+
+                    ▶️
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="nextSong()">
+
+                    ⏭️
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+        <audio id="birthday-song"></audio>
+
+
+
+        <!-- =================================================
+     MEMORY GALLERY
+================================================== -->
+
+<section class="memory-gallery">
+
+
+    <!-- BIRTHDAY -->
+
+    <div
+        class="memory-card"
+        onclick="openMemory(this)">
+
+        <img
+            src="images/birthday.jpg"
+            alt="Birthday memory">
+
+        <p class="memory-caption">
+            A little birthday memory with you 🎂❤️
+        </p>
+
+    </div>
+
+
+
+    <!-- HIHI -->
+
+    <div
+        class="memory-card"
+        onclick="openMemory(this)">
+
+        <img
+            src="images/hihi.jpg"
+            alt="Our memory">
+
+        <p class="memory-caption">
+            Just us being us hehe 🥹💙
+        </p>
+
+    </div>
+
+
+
+    <!-- FIRST DATE -->
+
+    <div
+        class="memory-card"
+        onclick="openMemory(this)">
+
+        <img
+            src="images/first date.jpg"
+            alt="Our first date">
+
+        <p class="memory-caption">
+            Our first date 🥹❤️
+        </p>
+
+    </div>
+
+
+
+    <!-- FIRST FLOWER -->
+
+    <div
+        class="memory-card"
+        onclick="openMemory(this)">
+
+        <img
+            src="images/first flower.jpg"
+            alt="First flower">
+
+        <p class="memory-caption">
+            The first flower you gave me 🌷💗
+        </p>
+
+    </div>
+
+
+
+    <!-- PULAU -->
+
+    <div
+        class="memory-card"
+        onclick="openMemory(this)">
+
+        <img
+            src="images/pulau.jpg"
+            alt="Our island memory">
+
+        <p class="memory-caption">
+            One of my favourite days with you 🌊💙
+        </p>
+
+    </div>
+
+
+
+    <!-- FAVOURITE PICTURE -->
+
+    <div
+        class="memory-card"
+        onclick="openMemory(this)">
+
+        <img
+            src="images/fav pic.jpg"
+            alt="My favourite picture">
+
+        <p class="memory-caption">
+            My favourite picture of us 🥹❤️
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+        <!-- =================================================
+             ENDING
+        ================================================== -->
+
+        <div class="memory-ending">
+
+
+            <p>
+
+                thank you for making me the happiest person 
+                i could ever ask for 🥹
+
+            </p>
+
+
+            <p>
+
+                looking foward to creating
+                <strong>
+                    many more happy memories with you bebe.
+                </strong>
+
+                🥹💙
+
+            </p>
+
+
+            <p>
+
+                Happy Birthday,
+                my bebe sayang ❤️
+
+            </p>
+
+
+        </div>
+
+
+
+        <button
+    class="memory-next"
+    onclick="goToFinal()">
+
+    There's One More Thing... 🎁
+
+</button>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         IMAGE POPUP
+    ====================================================== -->
+
+    <div
+        id="imageModal"
+        class="image-modal"
+        onclick="closeMemory(event)">
+
+
+        <button
+            class="close-modal"
+            onclick="closeMemory(event)">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-content">
+
+
+            <img
+                id="modalImage"
+                src=""
+                alt="Memory">
+
+
+            <p
+                id="modalCaption"
+                class="modal-caption">
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =================================================
+           PLAYLIST
+        ================================================== */
+
+        const songs = [
+
+            {
+                title: "Seasons ✨",
+                file: "seasons.mp3"
+            },
+
+            {
+                title: "Love ❤️",
+                file: "love.mp3"
+            },
+
+            {
+                title: "Bad 💙",
+                file: "bad.mp3"
+            }
+
+        ];
+
+
+        let currentSong = 0;
+
+
+        const song =
+            document.getElementById(
+                "birthday-song"
+            );
+
+
+        const musicButton =
+            document.getElementById(
+                "music-button"
+            );
+
+
+        const songTitle =
+            document.getElementById(
+                "song-title"
+            );
+
+
+        const songNumber =
+            document.getElementById(
+                "song-number"
+            );
+
+
+
+        /* =================================================
+           LOAD SONG
+        ================================================== */
+
+        function loadSong(index) {
+
+            currentSong = index;
+
+            song.src =
+                songs[currentSong].file;
+
+
+            songTitle.innerText =
+                songs[currentSong].title;
+
+
+            songNumber.innerText =
+                "Song " +
+                (currentSong + 1) +
+                " of 3";
+
+        }
+
+
+
+        /* =================================================
+           PLAY / PAUSE
+        ================================================== */
+
+        function toggleMusic() {
+
+            if (song.paused) {
+
+                song.play()
+                    .then(function () {
+
+                        musicButton.innerText =
+                            "⏸️";
+
+                        saveMusic();
+
+                    })
+                    .catch(function () {
+
+                        musicButton.innerText =
+                            "▶️";
+
+                    });
+
+            }
+
+            else {
+
+                song.pause();
+
+                musicButton.innerText =
+                    "▶️";
+
+                saveMusic();
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           NEXT SONG
+        ================================================== */
+
+        function nextSong() {
+
+            currentSong++;
+
+
+            if (
+                currentSong >=
+                songs.length
+            ) {
+
+                currentSong = 0;
+
+            }
+
+
+            loadSong(currentSong);
+
+
+            song.play()
+                .then(function () {
+
+                    musicButton.innerText =
+                        "⏸️";
+
+                })
+                .catch(function () {
+
+                    musicButton.innerText =
+                        "▶️";
+
+                });
+
+
+            saveMusic();
+
+        }
+
+
+
+        /* =================================================
+           PREVIOUS SONG
+        ================================================== */
+
+        function previousSong() {
+
+            currentSong--;
+
+
+            if (currentSong < 0) {
+
+                currentSong =
+                    songs.length - 1;
+
+            }
+
+
+            loadSong(currentSong);
+
+
+            song.play()
+                .then(function () {
+
+                    musicButton.innerText =
+                        "⏸️";
+
+                })
+                .catch(function () {
+
+                    musicButton.innerText =
+                        "▶️";
+
+                });
+
+
+            saveMusic();
+
+        }
+
+
+
+        /* =================================================
+           SAVE MUSIC
+        ================================================== */
+
+        function saveMusic() {
+
+            localStorage.setItem(
+                "currentSong",
+                currentSong
+            );
+
+
+            localStorage.setItem(
+                "songTime",
+                song.currentTime
+            );
+
+
+            localStorage.setItem(
+                "songPlaying",
+                !song.paused
+            );
+
+        }
+
+
+
+        /* =================================================
+           AUTO NEXT
+        ================================================== */
+
+        song.addEventListener(
+            "ended",
+            function () {
+
+                nextSong();
+
+            }
+        );
+
+
+
+        /* =================================================
+           RESTORE MUSIC FROM PAGE 2
+        ================================================== */
+
+        window.addEventListener(
+            "load",
+            function () {
+
+
+                const savedSong =
+                    localStorage.getItem(
+                        "currentSong"
+                    );
+
+
+                const savedTime =
+                    localStorage.getItem(
+                        "songTime"
+                    );
+
+
+                const wasPlaying =
+                    localStorage.getItem(
+                        "songPlaying"
+                    );
+
+
+                /* -----------------------------
+                   Restore song number
+                ----------------------------- */
+
+                if (
+                    savedSong !== null
+                ) {
+
+                    currentSong =
+                        parseInt(
+                            savedSong
+                        );
+
+                }
+
+                else {
+
+                    currentSong = 0;
+
+                }
+
+
+                loadSong(
+                    currentSong
+                );
+
+
+                /* -----------------------------
+                   Restore exact timestamp
+                ----------------------------- */
+
+                if (
+                    savedTime !== null
+                ) {
+
+                    song.addEventListener(
+                        "loadedmetadata",
+                        function restoreTime() {
+
+
+                            song.currentTime =
+                                parseFloat(
+                                    savedTime
+                                );
+
+
+                            song.removeEventListener(
+                                "loadedmetadata",
+                                restoreTime
+                            );
+
+
+                        }
+                    );
+
+                }
+
+
+                /* -----------------------------
+                   Restore play state
+                ----------------------------- */
+
+                if (
+                    wasPlaying === "true"
+                ) {
+
+
+                    song.addEventListener(
+                        "canplay",
+                        function autoResume() {
+
+
+                            song.play()
+                                .then(function () {
+
+                                    musicButton.innerText =
+                                        "⏸️";
+
+                                })
+                                .catch(function () {
+
+                                    musicButton.innerText =
+                                        "▶️";
+
+                                });
+
+
+                            song.removeEventListener(
+                                "canplay",
+                                autoResume
+                            );
+
+
+                        }
+                    );
+
+                }
+
+
+            }
+        );
+
+
+
+        /* =================================================
+           SAVE CURRENT POSITION
+        ================================================== */
+
+        song.addEventListener(
+            "timeupdate",
+            function () {
+
+
+                localStorage.setItem(
+                    "currentSong",
+                    currentSong
+                );
+
+
+                localStorage.setItem(
+                    "songTime",
+                    song.currentTime
+                );
+
+
+                localStorage.setItem(
+                    "songPlaying",
+                    !song.paused
+                );
+
+
+            }
+        );
+
+
+
+        /* =================================================
+           MEMORY POPUP
+        ================================================== */
+
+        function openMemory(card) {
+
+
+            const image =
+                card.querySelector(
+                    "img"
+                );
+
+
+            const caption =
+                card.querySelector(
+                    ".memory-caption"
+                );
+
+
+            const modal =
+                document.getElementById(
+                    "imageModal"
+                );
+
+
+            const modalImage =
+                document.getElementById(
+                    "modalImage"
+                );
+
+
+            const modalCaption =
+                document.getElementById(
+                    "modalCaption"
+                );
+
+
+            modalImage.src =
+                image.src;
+
+
+            modalCaption.innerText =
+                caption.innerText;
+
+
+            modal.classList.add(
+                "show"
+            );
+
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+
+
+
+        /* =================================================
+           CLOSE MEMORY POPUP
+        ================================================== */
+
+        function closeMemory(event) {
+
+
+            if (
+                event &&
+                event.target.id !==
+                "imageModal" &&
+                !event.target.classList.contains(
+                    "close-modal"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            const modal =
+                document.getElementById(
+                    "imageModal"
+                );
+
+
+            modal.classList.remove(
+                "show"
+            );
+
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+
+
+        /* =================================================
+           ESC KEY CLOSE POPUP
+        ================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+
+                if (
+                    event.key ===
+                    "Escape"
+                ) {
+
+                    const modal =
+                        document.getElementById(
+                            "imageModal"
+                        );
+
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+
+                    document.body.style.overflow =
+                        "";
+
+                }
+
+            }
+        );
+
+
+    </script>
+    
+
+</div>
+
+
+<!-- GO TO FINAL PAGE -->
+
+<script>
+
+function goToFinal() {
+
+    window.location.href = "final.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+
+```
